@@ -1,0 +1,10 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+<h2>Watchlist</h2>
+{% for listing in watchlisted_listings%}
+    <ul>
+        <li><a href="{% url 'listing' listing.pk %}">{{ listing.title }}</a></li>
+    </ul>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Active Listings</h2>
+    {% for listing in listings %}
+        <ul>
+            <li><h3><a href="{% url 'listing' listing.pk %}">{{ listing.title }}</a></h3></li>
+            <li><img src= "{{ listing.url }}"></li>
+            <li>{{ listing.description }}</li>
+            <li>Starting Bid: {{ listing.starting_bid }}</li>
+            <li>Current Bid: {{ listing.current_bid }}</li>
+            <hr>
+        </ul>
+    {% endfor %}
+{% endblock %}

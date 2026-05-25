@@ -1,0 +1,54 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+<h2>{{ listing.title }}</h2>
+{% if user.is_authenticated and request.user != listing.user_seller and listing.status != "Closed" %}
+<form class="form-group" action="{% url 'add_remove_watchlist' listing.pk %}" method="post">
+    {% csrf_token %}
+    <input type="submit" value="Watchlist">
+</form>
+{% endif %}
+<ul>
+    <li><img src="{{ listing.url }}"></li>
+    <li>Description: {{ listing.description }}</li>
+    <li>Starting bid: ${{ listing.starting_bid }}</li>
+    <li>Current bid: ${{ current_bid.amount }}</li>
+    <li>Status: {{listing.status}}</li>
+    <lt>Seller: {{listing.user_seller}}</lt>
+    <li>Current highest bidder: {{ current_bid.bidder }}</li>
+</ul>
+{% if user.is_authenticated and request.user == listing.user_buyer %}
+<h2>Congratulations {{ request.user }}.You've won the bid !!!</h2>
+
+{% endif %}
+<h2>Bid</h2>
+    {% if user.is_authenticated and request.user != listing.user_seller and listing.status != "Closed" %}
+        <form class="form-group" action="{% url 'make_bid' listing.pk %}" method="post">
+            {% csrf_token %}
+            {{ bid_form }}
+            <input type="submit" value="Bid">
+        </form>   
+    {% endif %}
+    {% if request.user == listing.user_seller and listing.status != "Closed" %}
+        <form class="form-group" action="{% url 'close_bid' listing.pk %}" method="post">
+            {% csrf_token %}
+            <input type="submit" value="Close the bid">
+        </form>
+    {% endif %}
+    <div>
+        <h3>Comments</h3>
+        {% for comment in comments %}
+        <ul>
+            <li><a><b>{{ comment.user }}</b></a>
+            <a>{{ comment.content }}</a></li>
+        </ul>
+        {% endfor %}
+        {% if request.user != listing.user_seller and listing.status != "Closed" %}
+            <form class="form-group" action="{% url 'add_comment' listing.pk %}" method="post">
+                {% csrf_token %}
+                {{ comment_form }}
+                <input type="submit" value="Add Comment">
+            </form>
+        {% endif %}
+    </div>
+{% endblock %}

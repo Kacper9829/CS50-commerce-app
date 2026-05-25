@@ -1,0 +1,23 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+<h2>Categories</h2>
+<form action="{% url 'select_category' %}" method="post">
+    {% csrf_token %}
+    <select name="category" id="category">
+        {% for listing in all_listings %}
+        <option value="{{ listing.category }}">{{ listing.get_category_display }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+</form>
+{% for listing in listings %}
+<ul>
+    <li><a href="{% url 'listing' listing.pk %}">{{ listing.title }}</a></li>
+    <li><img src="{{ listing.url }}"></li>
+    <li>Description: {{ listing.description }}</li>
+    <li>Starting Bid: {{ listing.starting_bid }}</li>
+    <li>Current Bid: {{ listing.current_bid }}</li>
+</ul>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,26 @@
+.side_bar{
+    height: 100%;
+    width: 160px;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    position: fixed;
+    background-color: silver;
+    overflow-x: hidden;
+    padding-top: 20px;
+}
+.main{
+    padding: 0px 10px;
+    margin-left: 160px;
+}
+
+.side_bar a {
+    padding: 6px 8px 6px 16px;
+    text-decoration: none;
+    font-size: 20px;
+    color: black;
+    display: block;
+}
+ul {
+    list-style-type: none;
+}
